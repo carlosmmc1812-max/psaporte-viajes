@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel — <%= config.nombreAgencia %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-cuerpo">
+  <div class="admin-barra">
+    <span class="admin-barra__titulo">🛂 Panel — <%= config.nombreAgencia %></span>
+    <div class="admin-barra__acciones">
+      <a href="/" target="_blank">Ver sitio</a>
+      <form method="POST" action="/admin/logout">
+        <button type="submit">Cerrar sesión</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="admin-contenedor">
+    <% if (mensaje) { %><p class="admin-mensaje"><%= mensaje %></p><% } %>
+
+    <% ['viajes','paquetes','vuelos','boletos'].forEach(function(coleccion) { %>
+      <section class="admin-bloque">
+        <div class="admin-bloque__cabecera">
+          <h2><%= titulos[coleccion] %> (<%= datos[coleccion].length %>)</h2>
+          <a href="/admin/<%= coleccion %>/nuevo" class="admin-boton-agregar">+ Agregar</a>
+        </div>
+
+        <% if (datos[coleccion].length) { %>
+          <table class="admin-tabla">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Detalle</th>
+                <th>Precio</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% datos[coleccion].forEach(function(item) { %>
+                <tr>
+                  <td><%= item.titulo || item.atraccion || (item.origen + ' → ' + item.destino) %></td>
+                  <td>
+                    <%= item.destino && item.titulo ? item.destino : (item.ciudad || item.aerolinea || item.duracion || '—') %>
+                  </td>
+                  <td>$<%= Number(item.precio).toLocaleString('es-MX') %></td>
+                  <td class="admin-acciones-fila">
+                    <a href="/admin/<%= coleccion %>/<%= item.id %>/editar">Editar</a>
+                    <form method="POST" action="/admin/<%= coleccion %>/<%= item.id %>/eliminar" onsubmit="return confirm('¿Eliminar este elemento?');">
+                      <button type="submit" class="peligro">Eliminar</button>
+                    </form>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        <% } else { %>
+          <p class="admin-vacio">Todavía no hay elementos en esta sección.</p>
+        <% } %>
+      </section>
+    <% }) %>
+
+    <section class="admin-bloque">
+      <div class="admin-bloque__cabecera"><h2>Datos de la agencia</h2></div>
+      <form method="POST" action="/admin/config" class="formulario" style="padding: 20px;">
+        <label>Nombre de la agencia
+          <input type="text" name="nombreAgencia" value="<%= config.nombreAgencia %>">
+        </label>
+        <label>Eslogan
+          <input type="text" name="eslogan" value="<%= config.eslogan %>">
+        </label>
+        <label>URL del logo (imagen)
+          <input type="text" name="logo" value="<%= config.logo %>" placeholder="https://... o /img/logo.png">
+        </label>
+        <label>Teléfono
+          <input type="text" name="telefono" value="<%= config.telefono %>">
+        </label>
+        <label>Correo
+          <input type="text" name="email" value="<%= config.email %>">
+        </label>
+        <label>WhatsApp
+          <input type="text" name="whatsapp" value="<%= config.whatsapp %>">
+        </label>
+        <button type="submit" class="admin-boton-agregar" style="align-self: flex-start;">Guardar datos</button>
+      </form>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+  <footer class="pie">
+    <div class="envoltura">
+      <div class="pie__arriba">
+        <div>
+          <div class="pie__eslogan"><%= config.eslogan %></div>
+          <div class="pie__sucursales" style="margin-top:14px;">
+            <% (config.sucursales || []).forEach(function(s) { %>
+              <span><%= s %></span>
+            <% }) %>
+          </div>
+        </div>
+        <div style="font-family: var(--font-mono); font-size: 0.8rem; opacity: 0.75;">
+          <% if (config.telefono) { %><div>Tel. <%= config.telefono %></div><% } %>
+          <% if (config.email) { %><div><%= config.email %></div><% } %>
+          <% if (config.whatsapp) { %><div>WhatsApp <%= config.whatsapp %></div><% } %>
+        </div>
+      </div>
+      <div class="pie__abajo">
+        <span>© <%= new Date().getFullYear() %> <%= config.nombreAgencia %></span>
+        <a href="/admin">Acceso al panel</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

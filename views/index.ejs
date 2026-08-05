@@ -1,0 +1,184 @@
+<%- include('partials/header') %>
+
+<section class="heroe">
+  <div class="envoltura heroe__contenido">
+    <div class="heroe__pliegue"></div>
+    <div>
+      <p class="eyebrow">Bienvenido a bordo</p>
+      <p class="heroe__script">Cada viaje, un sello nuevo</p>
+      <h1 class="heroe__titulo"><%= config.nombreAgencia %></h1>
+      <p class="heroe__texto">
+        Planeamos tu próximo destino de principio a fin: vuelos, hospedaje, paquetes todo incluido
+        y entradas a las atracciones que quieres conocer. Tú viaja, nosotros sellamos el pasaporte.
+      </p>
+      <div class="heroe__acciones">
+        <a href="#paquetes" class="boton boton--lleno">Ver paquetes</a>
+        <a href="#vuelos" class="boton boton--linea">Buscar vuelos</a>
+      </div>
+      <p class="heroe__sucursales">Sucursales: <%= (config.sucursales || []).join(' · ') %></p>
+    </div>
+
+    <div class="sello-grande">
+      <div class="sello-grande__anillo"></div>
+      <% if (config.logo) { %>
+        <div class="sello-grande__logo">
+          <img src="<%= config.logo %>" alt="Sello de <%= config.nombreAgencia %>">
+        </div>
+        <div class="sello-grande__holograma"></div>
+      <% } else { %>
+        <div class="sello-grande__anillo sello-grande__anillo--interno"></div>
+        <div class="sello-grande__holograma sello-grande__holograma--relleno"></div>
+        <div class="sello-grande__texto">
+          Agencia de viajes
+          <strong><%= config.eslogan %></strong>
+          México
+        </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section id="viajes" class="seccion">
+  <div class="envoltura">
+    <div class="seccion__cabecera">
+      <div>
+        <p class="eyebrow">Sello de salida</p>
+        <h2 class="seccion__titulo">Viajes</h2>
+      </div>
+      <div class="sello-mini">Bon<br>Voyage</div>
+    </div>
+
+    <% if (viajes && viajes.length) { %>
+      <div class="rejilla">
+        <% viajes.forEach(function(v) { %>
+          <article class="tarjeta">
+            <% if (v.destacado) { %><span class="tarjeta__destacado">Destacado</span><% } %>
+            <div class="tarjeta__imagen">
+              <img src="<%= v.imagen %>" alt="<%= v.titulo %>" loading="lazy">
+            </div>
+            <div class="tarjeta__holograma"></div>
+            <div class="tarjeta__cuerpo">
+              <p class="tarjeta__destino"><%= v.destino %></p>
+              <h3 class="tarjeta__titulo"><%= v.titulo %></h3>
+              <p class="tarjeta__descripcion"><%= v.descripcion %></p>
+              <div class="tarjeta__pie">
+                <span class="tarjeta__precio">$<%= Number(v.precio).toLocaleString('es-MX') %><span>MXN</span></span>
+                <% if (v.fechaSalida) { %><span class="tarjeta__fecha">Sale <%= v.fechaSalida %></span><% } %>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p class="vacio">Aún no hay viajes publicados.</p>
+    <% } %>
+  </div>
+</section>
+
+<section id="paquetes" class="seccion seccion--alterna">
+  <div class="envoltura">
+    <div class="seccion__cabecera">
+      <div>
+        <p class="eyebrow">Sello de entrada</p>
+        <h2 class="seccion__titulo">Paquetes</h2>
+      </div>
+      <div class="sello-mini">Todo<br>Incluido</div>
+    </div>
+
+    <% if (paquetes && paquetes.length) { %>
+      <div class="rejilla">
+        <% paquetes.forEach(function(p) { %>
+          <article class="tarjeta">
+            <% if (p.destacado) { %><span class="tarjeta__destacado">Destacado</span><% } %>
+            <div class="tarjeta__imagen">
+              <img src="<%= p.imagen %>" alt="<%= p.titulo %>" loading="lazy">
+            </div>
+            <div class="tarjeta__holograma"></div>
+            <div class="tarjeta__cuerpo">
+              <p class="tarjeta__destino"><%= p.duracion %></p>
+              <h3 class="tarjeta__titulo"><%= p.titulo %></h3>
+              <p class="tarjeta__descripcion"><%= p.descripcion %></p>
+              <% if (p.incluye && p.incluye.length) { %>
+                <ul class="lista-incluye">
+                  <% p.incluye.forEach(function(inc) { %><li><%= inc %></li><% }) %>
+                </ul>
+              <% } %>
+              <div class="tarjeta__pie">
+                <span class="tarjeta__precio">$<%= Number(p.precio).toLocaleString('es-MX') %><span>MXN</span></span>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p class="vacio">Aún no hay paquetes publicados.</p>
+    <% } %>
+  </div>
+</section>
+
+<section id="vuelos" class="seccion">
+  <div class="envoltura">
+    <div class="seccion__cabecera">
+      <div>
+        <p class="eyebrow">Sello de tránsito</p>
+        <h2 class="seccion__titulo">Vuelos</h2>
+      </div>
+      <div class="sello-mini">Vía<br>Aérea</div>
+    </div>
+
+    <% if (vuelos && vuelos.length) { %>
+      <div class="rejilla" style="grid-template-columns: 1fr;">
+        <% vuelos.forEach(function(v) { %>
+          <div class="talon">
+            <div class="talon__principal">
+              <div class="talon__ruta"><%= v.origen %> <span class="avion">✈</span> <%= v.destino %></div>
+              <div class="talon__meta">
+                <% if (v.aerolinea) { %><span><%= v.aerolinea %></span><% } %>
+                <% if (v.fecha) { %><span><%= v.fecha %></span><% } %>
+                <% if (v.tipo) { %><span><%= v.tipo %></span><% } %>
+              </div>
+            </div>
+            <div class="talon__precio">$<%= Number(v.precio).toLocaleString('es-MX') %></div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p class="vacio">Aún no hay vuelos publicados.</p>
+    <% } %>
+  </div>
+</section>
+
+<section id="boletos" class="seccion seccion--alterna">
+  <div class="envoltura">
+    <div class="seccion__cabecera">
+      <div>
+        <p class="eyebrow">Sello de visita</p>
+        <h2 class="seccion__titulo">Boletos y entradas</h2>
+      </div>
+      <div class="sello-mini">Acceso<br>Turístico</div>
+    </div>
+
+    <% if (boletos && boletos.length) { %>
+      <div class="rejilla">
+        <% boletos.forEach(function(b) { %>
+          <div class="entrada">
+            <div class="entrada__imagen">
+              <img src="<%= b.imagen %>" alt="<%= b.atraccion %>" loading="lazy">
+            </div>
+            <div class="entrada__perforado"></div>
+            <div class="entrada__cuerpo">
+              <p class="entrada__ciudad"><%= b.ciudad %></p>
+              <h3 class="entrada__titulo"><%= b.atraccion %></h3>
+              <p class="entrada__descripcion"><%= b.descripcion %></p>
+            </div>
+            <div class="entrada__precio">$<%= Number(b.precio).toLocaleString('es-MX') %> MXN</div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p class="vacio">Aún no hay boletos publicados.</p>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

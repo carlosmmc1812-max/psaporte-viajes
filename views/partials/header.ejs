@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= config.nombreAgencia %> — <%= config.eslogan %></title>
+  <meta name="description" content="<%= config.nombreAgencia %>: viajes, paquetes, vuelos y boletos de turismo.">
+  <% if (config.logo) { %><link rel="icon" href="<%= config.logo %>"><% } %>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="envoltura encabezado__barra">
+      <a href="/" class="marca">
+        <% if (config.logo) { %>
+          <img src="<%= config.logo %>" alt="Logo de <%= config.nombreAgencia %>" class="marca__sello" style="border-radius:50%; object-fit:cover;">
+        <% } else { %>
+          <span class="marca__sello">AVR</span>
+        <% } %>
+        <span class="marca__texto">
+          <span class="marca__nombre"><%= config.nombreAgencia %></span>
+          <span class="marca__eslogan"><%= config.eslogan %></span>
+        </span>
+      </a>
+      <nav class="nav-principal">
+        <a href="#viajes">Viajes</a>
+        <a href="#paquetes">Paquetes</a>
+        <a href="#vuelos">Vuelos</a>
+        <a href="#boletos">Boletos</a>
+        <a href="/admin">Panel</a>
+      </nav>
+    </div>
+  </header>

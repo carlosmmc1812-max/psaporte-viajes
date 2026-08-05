@@ -1,0 +1,77 @@
+{
+  "config": {
+    "nombreAgencia": "Agencia de Viajes El Recuerdo",
+    "eslogan": "Un sueño hecho realidad",
+    "sucursales": [
+      "Apatzingán",
+      "Monterrey",
+      "Matriz"
+    ],
+    "logo": "/img/logo.jpg",
+    "whatsapp": "",
+    "instagram": "",
+    "facebook": "",
+    "telefono": "",
+    "email": ""
+  },
+  "viajes": [
+    {
+      "id": 1,
+      "titulo": "Riviera Maya al Amanecer",
+      "destino": "Cancún, Quintana Roo",
+      "descripcion": "Cinco noches frente al Caribe con snorkel en arrecife y una tarde libre en Playa del Carmen.",
+      "imagen": "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1200",
+      "precio": 8499,
+      "fechaSalida": "2026-09-12",
+      "destacado": true
+    },
+    {
+      "id": 2,
+      "titulo": "Ruta Colonial",
+      "destino": "San Miguel de Allende, Guanajuato",
+      "descripcion": "Fin de semana entre callejones de cantera, mezcal y globos aerostáticos al alba.",
+      "imagen": "https://images.unsplash.com/photo-1523429439786-3358047d2d05?w=1200",
+      "precio": 3299,
+      "fechaSalida": "2026-08-22",
+      "destacado": false
+    }
+  ],
+  "paquetes": [
+    {
+      "id": 1,
+      "titulo": "Todo Incluido Los Cabos",
+      "descripcion": "Vuelo redondo, hospedaje 4 noches y traslados incluidos.",
+      "incluye": [
+        "Vuelo redondo",
+        "Hospedaje 4 noches",
+        "Traslados aeropuerto-hotel",
+        "Desayunos"
+      ],
+      "precio": 12999,
+      "duracion": "5 días / 4 noches",
+      "imagen": "https://images.unsplash.com/photo-1518803194621-27188ba362c6?w=1200",
+      "destacado": true
+    }
+  ],
+  "vuelos": [
+    {
+      "id": 1,
+      "origen": "Morelia (MLM)",
+      "destino": "Cancún (CUN)",
+      "aerolinea": "Volaris",
+      "fecha": "2026-09-10",
+      "precio": 2450,
+      "tipo": "Redondo"
+    }
+  ],
+  "boletos": [
+    {
+      "id": 1,
+      "atraccion": "Xcaret Parque Ecoarqueológico",
+      "ciudad": "Playa del Carmen",
+      "descripcion": "Entrada de un día con acceso a espectáculo nocturno.",
+      "precio": 1899,
+      "imagen": "https://images.unsplash.com/photo-1552074284-5e88ef1aef18?w=1200"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+.admin-cuerpo {
+  background: var(--cream);
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--navy);
+}
+
+.admin-cuerpo--login {
+  display: grid;
+  place-items: center;
+}
+
+.login-tarjeta {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 40px 36px;
+  width: min(360px, 90vw);
+  text-align: center;
+}
+
+.login-titulo { font-family: var(--font-display); text-transform: uppercase; font-size: 1.2rem; margin: 0 0 2px; }
+.login-subtitulo { font-size: 0.85rem; opacity: 0.65; margin: 0 0 24px; }
+.login-error {
+  background: rgba(161,61,43,0.1);
+  border: 1px solid var(--ink-red);
+  color: var(--ink-red);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  margin-bottom: 16px;
+}
+.login-volver { display: inline-block; margin-top: 20px; font-size: 0.8rem; opacity: 0.6; }
+
+/* ---------- Barra superior del panel ---------- */
+.admin-barra {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--gold);
+}
+
+.admin-barra__titulo { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.05em; font-size: 1rem; }
+.admin-barra a, .admin-barra button {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  background: transparent;
+  border: 1px solid rgba(242,236,218,0.4);
+  padding: 8px 14px;
+  border-radius: 4px;
+}
+.admin-barra__acciones { display: flex; gap: 10px; align-items: center; }
+.admin-barra__acciones form { margin: 0; }
+
+.admin-contenedor { max-width: 1080px; margin: 0 auto; padding: 32px 24px 60px; }
+
+.admin-mensaje {
+  background: rgba(176,141,62,0.15);
+  border: 1px solid var(--gold);
+  color: #6b4f14;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-bottom: 24px;
+}
+
+.admin-bloque {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+
+.admin-bloque__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px dashed var(--line);
+  background: var(--cream-alt);
+}
+
+.admin-bloque__cabecera h2 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.admin-boton-agregar {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  background: var(--ink-red);
+  color: var(--cream);
+  padding: 8px 14px;
+  border-radius: 4px;
+}
+
+.admin-tabla { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.admin-tabla th, .admin-tabla td { text-align: left; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.admin-tabla th { font-family: var(--font-display); text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.06em; opacity: 0.6; }
+.admin-tabla tr:last-child td { border-bottom: none; }
+
+.admin-acciones-fila { display: flex; gap: 8px; }
+.admin-acciones-fila a, .admin-acciones-fila button {
+  font-size: 0.75rem;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+.admin-acciones-fila .peligro { color: var(--ink-red); border-color: var(--ink-red); }
+
+.admin-vacio { padding: 24px 20px; font-size: 0.85rem; opacity: 0.6; }
+
+/* ---------- Formularios ---------- */
+.formulario { display: flex; flex-direction: column; gap: 16px; text-align: left; }
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+}
+.formulario input[type="text"],
+.formulario input[type="number"],
+.formulario input[type="date"],
+.formulario input[type="password"],
+.formulario textarea {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--cream);
+  color: var(--navy);
+}
+.formulario textarea { min-height: 90px; resize: vertical; }
+.formulario .fila-check { flex-direction: row; align-items: center; gap: 8px; }
+.formulario .fila-check input { width: auto; }
+
+.admin-tarjeta-formulario {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px;
+  max-width: 640px;
+}
+
+.admin-tarjeta-formulario h1 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 1.15rem;
+  margin-top: 0;
+}

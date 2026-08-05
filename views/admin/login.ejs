@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso al panel — Agencia de Viajes El Recuerdo</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-cuerpo admin-cuerpo--login">
+  <div class="login-tarjeta">
+    <div class="sello-mini" style="margin: 0 auto 18px; transform: rotate(0);">Acceso<br>Panel</div>
+    <h1 class="login-titulo">Panel de administración</h1>
+    <p class="login-subtitulo">Agencia de Viajes El Recuerdo</p>
+
+    <% if (error) { %>
+      <p class="login-error"><%= error %></p>
+    <% } %>
+
+    <form method="POST" action="/admin/login" class="formulario">
+      <label>
+        Usuario
+        <input type="text" name="usuario" required autofocus>
+      </label>
+      <label>
+        Contraseña
+        <input type="password" name="contrasena" required>
+      </label>
+      <button type="submit" class="boton boton--lleno" style="width:100%; margin-top: 8px; border-color: var(--navy); background: var(--navy); color: var(--cream);">
+        Entrar
+      </button>
+    </form>
+    <a href="/" class="login-volver">&larr; Volver al sitio</a>
+  </div>
+</body>
+</html>

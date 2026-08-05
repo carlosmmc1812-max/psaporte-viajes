@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= esNuevo ? 'Agregar' : 'Editar' %> — <%= titulo %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-cuerpo">
+  <div class="admin-barra">
+    <span class="admin-barra__titulo">🛂 <%= esNuevo ? 'Agregar a' : 'Editar en' %> <%= titulo %></span>
+    <div class="admin-barra__acciones">
+      <a href="/admin">&larr; Volver al panel</a>
+    </div>
+  </div>
+
+  <div class="admin-contenedor">
+    <div class="admin-tarjeta-formulario">
+      <h1><%= esNuevo ? 'Nuevo elemento' : 'Editar elemento' %></h1>
+
+      <form method="POST" action="<%= esNuevo ? '/admin/' + coleccion : '/admin/' + coleccion + '/' + item.id %>" class="formulario">
+        <% campos.forEach(function(campo) { %>
+          <% var valor = item[campo.nombre]; %>
+
+          <% if (campo.tipo === 'textarea') { %>
+            <label>
+              <%= campo.etiqueta %>
+              <textarea name="<%= campo.nombre %>" <%= campo.requerido ? 'required' : '' %>><%= valor || '' %></textarea>
+            </label>
+
+          <% } else if (campo.tipo === 'checkbox') { %>
+            <label class="fila-check">
+              <input type="checkbox" name="<%= campo.nombre %>" <%= valor ? 'checked' : '' %>>
+              <%= campo.etiqueta %>
+            </label>
+
+          <% } else if (campo.lista) { %>
+            <label>
+              <%= campo.etiqueta %>
+              <input type="text" name="<%= campo.nombre %>" value="<%= Array.isArray(valor) ? valor.join(', ') : (valor || '') %>">
+            </label>
+
+          <% } else { %>
+            <label>
+              <%= campo.etiqueta %>
+              <input type="<%= campo.tipo %>" name="<%= campo.nombre %>" value="<%= valor !== undefined ? valor : '' %>" <%= campo.requerido ? 'required' : '' %>>
+            </label>
+          <% } %>
+        <% }) %>
+
+        <button type="submit" class="admin-boton-agregar" style="align-self: flex-start; margin-top: 8px;">
+          <%= esNuevo ? 'Agregar' : 'Guardar cambios' %>
+        </button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,662 @@
+/* ============================================================
+   AGENCIA DE VIAJES EL RECUERDO — tema "sello de pasaporte"
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Sacramento&family=Libre+Franklin:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --navy: #1B2A4A;
+  --navy-dark: #0E1A2E;
+  --cream: #F2ECDA;
+  --cream-alt: #E7DCC0;
+  --paper: #FAF6EA;
+  --ink-red: #A13D2B;
+  --gold: #B08D3E;
+  --line: rgba(27, 42, 74, 0.22);
+  --shadow: 0 18px 40px -18px rgba(14, 26, 46, 0.45);
+
+  --font-display: 'Oswald', sans-serif;
+  --font-script: 'Sacramento', cursive;
+  --font-body: 'Libre Franklin', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  background-image:
+    radial-gradient(circle at 15% 8%, rgba(27,42,74,0.05), transparent 45%),
+    radial-gradient(circle at 85% 92%, rgba(161,61,43,0.05), transparent 40%);
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; cursor: pointer; }
+
+.envoltura { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+.eyebrow {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.72rem;
+  color: var(--ink-red);
+}
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--navy);
+  color: var(--cream);
+  border-bottom: 3px solid var(--gold);
+}
+
+.encabezado__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.marca__sello {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.marca__texto .marca__nombre {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  font-size: 1.02rem;
+  line-height: 1.1;
+}
+
+.marca__texto .marca__eslogan {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  line-height: 1.2;
+}
+
+.nav-principal { display: flex; gap: 28px; }
+
+.nav-principal a {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: border-color .2s, opacity .2s;
+}
+
+.nav-principal a:hover { opacity: 1; border-color: var(--gold); }
+
+/* ---------- Héroe: doble página de pasaporte ---------- */
+.heroe {
+  position: relative;
+  background: var(--navy-dark);
+  color: var(--cream);
+  overflow: hidden;
+  padding: 72px 0 90px;
+}
+
+.heroe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(242,236,218,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242,236,218,0.05) 1px, transparent 1px);
+  background-size: 34px 34px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.heroe__contenido {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.heroe__pliegue {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(242,236,218,0.35), transparent);
+  display: none;
+}
+
+.heroe__script {
+  font-family: var(--font-script);
+  font-size: 2.6rem;
+  color: var(--gold);
+  line-height: 1;
+  margin: 6px 0 0;
+}
+
+.heroe__titulo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  letter-spacing: 0.01em;
+  margin: 10px 0 18px;
+}
+
+.heroe__texto { max-width: 46ch; opacity: 0.85; font-weight: 300; }
+
+.heroe__acciones { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
+
+.boton {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.82rem;
+  padding: 13px 26px;
+  border-radius: 3px;
+  border: 2px solid var(--gold);
+  transition: transform .15s, background .2s, color .2s;
+  display: inline-block;
+}
+
+.boton--lleno { background: var(--gold); color: var(--navy-dark); }
+.boton--lleno:hover { transform: translateY(-2px); }
+.boton--linea { color: var(--cream); }
+.boton--linea:hover { background: rgba(242,236,218,0.08); transform: translateY(-2px); }
+
+.heroe__sucursales {
+  margin-top: 28px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+  text-transform: uppercase;
+}
+
+/* ---------- Sello grande con efecto holograma (elemento firma) ---------- */
+.sello-grande {
+  position: relative;
+  width: min(340px, 80vw);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.sello-grande__anillo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px dashed rgba(242,236,218,0.55);
+  animation: girar 60s linear infinite;
+}
+
+.sello-grande__anillo--interno {
+  inset: 20px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: rgba(242,236,218,0.3);
+  animation: none;
+}
+
+.sello-grande__logo {
+  position: absolute;
+  inset: 3%;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px rgba(242,236,218,0.25);
+}
+
+.sello-grande__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Banda de luz holográfica que recorre el sello real, como el sticker
+   de una visa cuando la giras bajo la luz — el logo se mantiene legible. */
+.sello-grande__holograma {
+  position: absolute;
+  inset: 3%;
+  border-radius: 50%;
+  background: linear-gradient(115deg,
+    transparent 15%,
+    rgba(124,243,208,0.55) 32%,
+    rgba(167,139,250,0.55) 42%,
+    rgba(246,196,83,0.6) 52%,
+    rgba(96,211,240,0.55) 62%,
+    transparent 80%);
+  background-size: 260% 260%;
+  background-position: 0% 50%;
+  mix-blend-mode: color-dodge;
+  animation: barrer-holograma 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.sello-grande__holograma--relleno {
+  background: conic-gradient(from calc(var(--hue, 0) * 1deg),
+    #7cf3d0, #a78bfa, #f6c453, #60d3f0, #ff9ecb, #7cf3d0);
+  filter: saturate(1.15) brightness(1.05);
+  opacity: 0.9;
+  mix-blend-mode: screen;
+  animation: hue-flujo 8s linear infinite;
+  mask-image: radial-gradient(circle, black 60%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle, black 60%, transparent 78%);
+}
+
+@keyframes barrer-holograma {
+  0%, 100% { background-position: 0% 30%; }
+  50% { background-position: 100% 70%; }
+}
+
+.sello-grande__texto {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  color: var(--cream);
+}
+
+.sello-grande__texto strong {
+  display: block;
+  font-size: 1.7rem;
+  font-family: var(--font-script);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--gold);
+  margin-top: 4px;
+}
+
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes hue-flujo { to { --hue: 360; } }
+
+@property --hue {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* ---------- Secciones tipo página de pasaporte ---------- */
+.seccion { padding: 76px 0; }
+.seccion--alterna { background: var(--cream-alt); }
+
+.seccion__cabecera {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 20px;
+}
+
+.seccion__titulo {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  margin: 4px 0 0;
+}
+
+.sello-mini {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid var(--ink-red);
+  color: var(--ink-red);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+  transform: rotate(-8deg);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.sello-mini::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--ink-red);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+/* ---------- Tarjetas tipo boarding pass (viajes / paquetes) ---------- */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+.tarjeta {
+  position: relative;
+  background: var(--paper);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.tarjeta:hover { transform: translateY(-6px); }
+
+.tarjeta__imagen { position: relative; height: 190px; overflow: hidden; }
+.tarjeta__imagen img { width: 100%; height: 100%; object-fit: cover; }
+
+.tarjeta__destacado {
+  position: absolute;
+  top: 12px;
+  right: -34px;
+  transform: rotate(35deg);
+  background: var(--ink-red);
+  color: var(--cream);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  padding: 5px 40px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+/* franja holográfica angosta — guiño al hologram sticker de visa */
+.tarjeta__holograma {
+  height: 6px;
+  background: linear-gradient(120deg, #7cf3d0, #a78bfa, #f6c453, #60d3f0, #7cf3d0);
+  background-size: 300% 100%;
+  animation: fluir-holograma 5s linear infinite;
+}
+
+@keyframes fluir-holograma {
+  to { background-position: 300% 0; }
+}
+
+.tarjeta__cuerpo { padding: 20px 22px 22px; }
+
+.tarjeta__destino {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.68rem;
+  color: var(--ink-red);
+}
+
+.tarjeta__titulo {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin: 4px 0 8px;
+}
+
+.tarjeta__descripcion { font-size: 0.9rem; opacity: 0.8; margin: 0 0 16px; }
+
+.tarjeta__pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px dashed var(--line);
+  padding-top: 14px;
+}
+
+.tarjeta__precio {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--navy);
+}
+.tarjeta__precio span { font-size: 0.65rem; opacity: 0.6; margin-left: 2px; }
+
+.tarjeta__fecha {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.65;
+  text-transform: uppercase;
+}
+
+.lista-incluye {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lista-incluye li {
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  background: var(--cream-alt);
+  border: 1px solid var(--line);
+  padding: 3px 9px;
+  border-radius: 20px;
+}
+
+/* ---------- Vuelos: formato talón de abordar ---------- */
+.talon {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  background: var(--navy);
+  color: var(--cream);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.talon__principal { padding: 22px 24px; }
+
+.talon__ruta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
+}
+
+.talon__ruta .avion { color: var(--gold); font-size: 0.9rem; }
+
+.talon__meta {
+  margin-top: 10px;
+  display: flex;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  opacity: 0.75;
+  flex-wrap: wrap;
+}
+
+.talon__precio {
+  background: var(--gold);
+  color: var(--navy-dark);
+  display: grid;
+  place-items: center;
+  padding: 0 26px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.15rem;
+  position: relative;
+}
+
+.talon__precio::before {
+  content: "";
+  position: absolute;
+  left: -10px; top: 50%;
+  width: 20px; height: 20px;
+  background: var(--cream-alt);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+/* ---------- Boletos: estilo entrada de cine/museo con perforado ---------- */
+.entrada {
+  display: flex;
+  background: var(--paper);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}
+
+.entrada__imagen { width: 150px; flex-shrink: 0; }
+.entrada__imagen img { width: 100%; height: 100%; object-fit: cover; }
+
+.entrada__cuerpo { padding: 18px 20px; flex: 1; }
+
+.entrada__ciudad {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-red);
+}
+
+.entrada__titulo { font-family: var(--font-display); font-size: 1.05rem; margin: 4px 0 6px; }
+.entrada__descripcion { font-size: 0.85rem; opacity: 0.75; margin: 0 0 10px; }
+
+.entrada__perforado {
+  width: 1px;
+  background-image: radial-gradient(circle, var(--line) 2px, transparent 2.2px);
+  background-size: 1px 14px;
+  background-repeat: repeat-y;
+}
+
+.entrada__precio {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  padding: 16px 12px;
+  background: var(--cream-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Pie de página ---------- */
+.pie {
+  background: var(--navy-dark);
+  color: var(--cream);
+  padding: 48px 0 28px;
+}
+
+.pie__arriba {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(242,236,218,0.15);
+}
+
+.pie__eslogan { font-family: var(--font-script); font-size: 1.6rem; color: var(--gold); }
+
+.pie__sucursales {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pie__sucursales span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid rgba(242,236,218,0.35);
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.pie__abajo {
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  opacity: 0.6;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pie__abajo a { text-decoration: underline; opacity: 0.85; }
+
+/* ---------- Vacío ---------- */
+.vacio {
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 40px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  opacity: 0.65;
+}
+
+/* ---------- Accesibilidad ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sello-grande__anillo, .sello-grande__holograma, .tarjeta__holograma {
+    animation: none !important;
+  }
+}
+
+/* ---------- Responsivo ---------- */
+@media (min-width: 900px) {
+  .heroe__pliegue { display: block; }
+}
+
+@media (max-width: 899px) {
+  .heroe__contenido { grid-template-columns: 1fr; text-align: center; }
+  .heroe__acciones { justify-content: center; }
+  .nav-principal { display: none; }
+}
+
+@media (max-width: 560px) {
+  .entrada { flex-direction: column; }
+  .entrada__perforado { display: none; }
+  .entrada__precio { writing-mode: horizontal-tb; transform: none; }
+  .talon { grid-template-columns: 1fr; }
+}
