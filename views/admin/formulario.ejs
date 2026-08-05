@@ -19,11 +19,23 @@
     <div class="admin-tarjeta-formulario">
       <h1><%= esNuevo ? 'Nuevo elemento' : 'Editar elemento' %></h1>
 
-      <form method="POST" action="<%= esNuevo ? '/admin/' + coleccion : '/admin/' + coleccion + '/' + item.id %>" class="formulario">
+      <form method="POST" action="<%= esNuevo ? '/admin/' + coleccion : '/admin/' + coleccion + '/' + item.id %>" class="formulario" enctype="multipart/form-data">
         <% campos.forEach(function(campo) { %>
           <% var valor = item[campo.nombre]; %>
 
-          <% if (campo.tipo === 'textarea') { %>
+          <% if (campo.tipo === 'archivo') { %>
+            <label>
+              <%= campo.etiqueta %>
+              <input type="file" name="<%= campo.nombre %>" accept="image/*">
+            </label>
+            <% if (item.imagen) { %>
+              <div class="vista-previa-imagen">
+                <img src="<%= item.imagen %>" alt="Imagen actual">
+                <span>Imagen actual — sube una nueva arriba solo si quieres reemplazarla</span>
+              </div>
+            <% } %>
+
+          <% } else if (campo.tipo === 'textarea') { %>
             <label>
               <%= campo.etiqueta %>
               <textarea name="<%= campo.nombre %>" <%= campo.requerido ? 'required' : '' %>><%= valor || '' %></textarea>

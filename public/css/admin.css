@@ -166,3 +166,67 @@
   font-size: 1.15rem;
   margin-top: 0;
 }
+
+/* ---------- Subida de imágenes ---------- */
+.formulario input[type="file"] {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  padding: 8px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  background: var(--cream);
+  color: var(--navy);
+}
+
+.vista-previa-imagen {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: -6px;
+}
+
+.vista-previa-imagen img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.vista-previa-imagen span {
+  font-size: 0.78rem;
+  opacity: 0.65;
+  font-family: var(--font-body);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* ---------- Responsivo (panel de administración) ---------- */
+.admin-tabla-envoltura {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 720px) {
+  .admin-barra {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  .admin-contenedor { padding: 24px 16px 48px; }
+
+  .admin-bloque__cabecera {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .admin-tabla { font-size: 0.8rem; white-space: nowrap; }
+  .admin-tabla th, .admin-tabla td { padding: 10px 14px; }
+
+  .admin-tarjeta-formulario { padding: 20px 18px; max-width: 100%; }
+
+  .login-tarjeta { padding: 32px 22px; }
+}

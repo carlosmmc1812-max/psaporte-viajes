@@ -29,6 +29,7 @@
         </div>
 
         <% if (datos[coleccion].length) { %>
+          <div class="admin-tabla-envoltura">
           <table class="admin-tabla">
             <thead>
               <tr>
@@ -56,6 +57,7 @@
               <% }) %>
             </tbody>
           </table>
+          </div>
         <% } else { %>
           <p class="admin-vacio">Todavía no hay elementos en esta sección.</p>
         <% } %>
@@ -64,14 +66,23 @@
 
     <section class="admin-bloque">
       <div class="admin-bloque__cabecera"><h2>Datos de la agencia</h2></div>
-      <form method="POST" action="/admin/config" class="formulario" style="padding: 20px;">
+      <form method="POST" action="/admin/config" class="formulario" style="padding: 20px;" enctype="multipart/form-data">
         <label>Nombre de la agencia
           <input type="text" name="nombreAgencia" value="<%= config.nombreAgencia %>">
         </label>
         <label>Eslogan
           <input type="text" name="eslogan" value="<%= config.eslogan %>">
         </label>
-        <label>URL del logo (imagen)
+        <label>Logo (subir desde tu dispositivo)
+          <input type="file" name="logoArchivo" accept="image/*">
+        </label>
+        <% if (config.logo) { %>
+          <div class="vista-previa-imagen">
+            <img src="<%= config.logo %>" alt="Logo actual">
+            <span>Logo actual — sube uno nuevo arriba solo si quieres reemplazarlo</span>
+          </div>
+        <% } %>
+        <label>o pega una URL de imagen
           <input type="text" name="logo" value="<%= config.logo %>" placeholder="https://... o /img/logo.png">
         </label>
         <label>Teléfono

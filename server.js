@@ -31,6 +31,19 @@ app.use((req, res) => {
   res.status(404).send('Página no encontrada');
 });
 
+// Manejador de errores general: muestra un mensaje entendible en vez de un error tecnico feo.
+// Cubre, por ejemplo, cuando alguien sube una imagen muy pesada o de un formato no permitido.
+app.use((err, req, res, next) => {
+  console.error(err);
+  if (err && err.code === 'LIMIT_FILE_SIZE') {
+    return res.status(400).send('La imagen es demasiado pesada. El máximo permitido es 5 MB. Regresa y elige una imagen más ligera.');
+  }
+  if (err && err.message && err.message.includes('imagenes')) {
+    return res.status(400).send('Ese archivo no es una imagen válida (solo se aceptan jpg, png, webp o gif). Regresa e intenta de nuevo.');
+  }
+  res.status(500).send('Ocurrió un error inesperado. Intenta de nuevo.');
+});
+
 async function iniciar() {
   try {
     await connectDB();

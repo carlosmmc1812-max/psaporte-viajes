@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../models/db');
+const upload = require('../middleware/upload');
 const { requireAuth } = require('../middleware/auth');
 
 const COLECCIONES_VALIDAS = ['viajes', 'paquetes', 'vuelos', 'boletos'];
@@ -11,9 +12,8 @@ const ESQUEMAS = {
     { nombre: 'titulo', etiqueta: 'Título', tipo: 'text', requerido: true },
     { nombre: 'destino', etiqueta: 'Destino', tipo: 'text', requerido: true },
     { nombre: 'descripcion', etiqueta: 'Descripción', tipo: 'textarea', requerido: true },
-    { nombre: 'imagen', etiqueta: 'URL de imagen', tipo: 'text' },
-    { nombre: 'precio', etiqueta: 'Precio (MXN)', tipo: 'number', requerido: true },
-    { nombre: 'fechaSalida', etiqueta: 'Fecha de salida', tipo: 'date' },
+    { nombre: 'imagenArchivo', etiqueta: 'Imagen (subir desde tu dispositivo)', tipo: 'archivo' },
+    { nombre: 'imagen', etiqueta: 'o pega una URL de imagen', tipo: 'text' },
     { nombre: 'destacado', etiqueta: 'Destacar en portada', tipo: 'checkbox' }
   ],
   paquetes: [
@@ -22,7 +22,8 @@ const ESQUEMAS = {
     { nombre: 'incluye', etiqueta: 'Incluye (separado por comas)', tipo: 'text', lista: true },
     { nombre: 'precio', etiqueta: 'Precio (MXN)', tipo: 'number', requerido: true },
     { nombre: 'duracion', etiqueta: 'Duración', tipo: 'text' },
-    { nombre: 'imagen', etiqueta: 'URL de imagen', tipo: 'text' },
+    { nombre: 'imagenArchivo', etiqueta: 'Imagen (subir desde tu dispositivo)', tipo: 'archivo' },
+    { nombre: 'imagen', etiqueta: 'o pega una URL de imagen', tipo: 'text' },
     { nombre: 'destacado', etiqueta: 'Destacar en portada', tipo: 'checkbox' }
   ],
   vuelos: [
@@ -38,7 +39,8 @@ const ESQUEMAS = {
     { nombre: 'ciudad', etiqueta: 'Ciudad', tipo: 'text' },
     { nombre: 'descripcion', etiqueta: 'Descripción', tipo: 'textarea' },
     { nombre: 'precio', etiqueta: 'Precio (MXN)', tipo: 'number', requerido: true },
-    { nombre: 'imagen', etiqueta: 'URL de imagen', tipo: 'text' }
+    { nombre: 'imagenArchivo', etiqueta: 'Imagen (subir desde tu dispositivo)', tipo: 'archivo' },
+    { nombre: 'imagen', etiqueta: 'o pega una URL de imagen', tipo: 'text' }
   ]
 };
 
@@ -96,9 +98,13 @@ router.get('/', async (req, res, next) => {
   }
 });
 
-router.post('/config', async (req, res, next) => {
+router.post('/config', upload.single('logoArchivo'), async (req, res, next) => {
   try {
-    await db.updateConfig(req.body);
+    const cambios = { ...req.body };
+    if (req.file) {
+      cambios.logo = `/img/uploads/${req.file.filename}`;
+    }
+    await db.updateConfig(cambios);
     res.redirect('/admin?mensaje=Datos de la agencia actualizados');
   } catch (error) {
     next(error);
@@ -115,9 +121,9 @@ router.get('/:coleccion/nuevo', validarColeccion, (req, res) => {
   });
 });
 
-router.post('/:coleccion', validarColeccion, async (req, res, next) => {
+router.post('/:coleccion', validarColeccion, upload.single('imagenArchivo'), async (req, res, next) => {
   try {
-    const item = prepararDatos(req.params.coleccion, req.body);
+    const item = prepararDatos(req.params.coleccion, req.body, req.file);
     await db.create(req.params.coleccion, item);
     res.redirect('/admin?mensaje=Elemento agregado correctamente');
   } catch (error) {
@@ -141,9 +147,9 @@ router.get('/:coleccion/:id/editar', validarColeccion, async (req, res, next) =>
   }
 });
 
-router.post('/:coleccion/:id', validarColeccion, async (req, res, next) => {
+router.post('/:coleccion/:id', validarColeccion, upload.single('imagenArchivo'), async (req, res, next) => {
   try {
-    const cambios = prepararDatos(req.params.coleccion, req.body);
+    const cambios = prepararDatos(req.params.coleccion, req.body, req.file);
     await db.update(req.params.coleccion, req.params.id, cambios);
     res.redirect('/admin?mensaje=Cambios guardados');
   } catch (error) {
@@ -161,11 +167,13 @@ router.post('/:coleccion/:id/eliminar', validarColeccion, async (req, res, next)
 });
 
 // Convierte los datos del formulario al formato correcto (números, listas, booleanos)
-function prepararDatos(coleccion, body) {
+function prepararDatos(coleccion, body, archivo) {
   const campos = ESQUEMAS[coleccion];
   const item = {};
   campos.forEach((campo) => {
-    if (campo.tipo === 'checkbox') {
+    if (campo.tipo === 'archivo') {
+      return; // no es un dato que se guarde directo, se procesa aparte abajo
+    } else if (campo.tipo === 'checkbox') {
       item[campo.nombre] = body[campo.nombre] === 'on';
     } else if (campo.tipo === 'number') {
       item[campo.nombre] = Number(body[campo.nombre]) || 0;
@@ -178,6 +186,12 @@ function prepararDatos(coleccion, body) {
       item[campo.nombre] = body[campo.nombre] || '';
     }
   });
+
+  // Si se subio una imagen desde el dispositivo, tiene prioridad sobre la URL escrita a mano
+  if (archivo) {
+    item.imagen = `/img/uploads/${archivo.filename}`;
+  }
+
   return item;
 }
 

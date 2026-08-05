@@ -36,6 +36,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const botonMenu = document.querySelector('.encabezado__hamburguesa');
   const nav = document.querySelector('.nav-principal');
   if (botonMenu && nav) {
-    botonMenu.addEventListener('click', () => nav.classList.toggle('nav-principal--abierta'));
+    botonMenu.addEventListener('click', () => {
+      const abierto = nav.classList.toggle('nav-principal--abierta');
+      botonMenu.classList.toggle('encabezado__hamburguesa--activa', abierto);
+      botonMenu.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    });
+
+    // Cierra el menú al tocar un enlace
+    nav.querySelectorAll('a').forEach((enlace) => {
+      enlace.addEventListener('click', () => {
+        nav.classList.remove('nav-principal--abierta');
+        botonMenu.classList.remove('encabezado__hamburguesa--activa');
+        botonMenu.setAttribute('aria-expanded', 'false');
+      });
+    });
   }
 });
